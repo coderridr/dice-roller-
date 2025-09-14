@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice roller </title>
+    <style>
+        body{
+            height: 100vh;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        h2{
+            color: blue;
+            text-align: center;
+            margin: 20px;
+            font-weight: bold;
+        }
+        button{
+            color: black;
+            font-size: medium;
+            border-radius: 8px;
+            border: none;
+            padding: 10px 18px;
+            background-color: blue;
+        }
+        button.hover {
+            background: red;
+
+        }
+        #result{
+            color: aqua;
+            font-weight: bold;
+            margin: 20px;
+            font-size: 30px;
+
+        }
+    </style>
+</head>
+<body>
+    <h2>dice roller </h2>
+    <div id = "result">dice roller</div>
+    <button onclick="rolldice()">roll dice</button>
+    <ul id="roll.list">
+
+    </ul>
+    <script>
+        function rolldice(){
+            let number = Math.floor(Math.random()*6)+1;
+            document.getElementById("result").textContent = number;
+            
+            // numbers displayed in a list 
+            let li = document.createElement("li");
+            li.textContent = "roll :" + number;
+            document.getElementById("roll.list").appendChild(li);
+
+        }
+        
+    </script>
+</body>
+</html>
